@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { fetchUsers } from '../usertable/api/userApi';
-import type { User } from '../usertable/types/user';
+import { fetchUsers } from '../b8.usertable/api/userApi';
+import type { User } from '../b8.usertable/types/user';
 
 export default function UserListPage() {
   const [users, setUsers] = useState<User[]>([]);

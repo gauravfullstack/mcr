@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import ThemeToggle from "./theme-switcher/ThemeToggle";
+import ThemeToggle from "./b5.theme-switcher/ThemeToggle";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

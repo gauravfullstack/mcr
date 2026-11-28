@@ -1,7 +1,7 @@
 'use client';
 
-import ToastContainer from '../todos/components/ToastContainer';
-import { useToast } from '../todos/hooks/useToast';
+import ToastContainer from '../b1.todos/components/ToastContainer';
+import { useToast } from '../b1.todos/hooks/useToast';
 
 export default function ToastNotificationsPage() {
   const { toasts, addToast, removeToast } = useToast();
