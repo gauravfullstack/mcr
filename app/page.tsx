@@ -17,7 +17,7 @@ const features = [
   {
     name: "User Table",
     description:
-      "Create a searchable user table with API integration.",
+      "Search, sort, and paginate users loaded from an API.",
     href: "/b8.usertable",
   },
   {
@@ -37,12 +37,6 @@ const features = [
     description:
       "Load the next batch of users as you scroll to the bottom.",
     href: "/b3.infinite-scroll",
-  },
-  {
-    name: "Paginated Table",
-    description:
-      "Browse users with page size selection and previous/next controls.",
-    href: "/b3.paginated-table",
   },
   {
     name: "Modal",

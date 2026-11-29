@@ -16,8 +16,14 @@ export default function DataTable() {
     sortKey,
     sortOrder,
 
+    page,
+    pageSize,
+    pageCount,
+
     handleSort,
     handleFilter,
+    setPage,
+    handlePageSizeChange,
 
   } = useUsers();
 
@@ -43,6 +49,37 @@ export default function DataTable() {
         sortOrder={sortOrder}
         onSort={handleSort}
       />
+
+      <label>
+        Rows per page
+        <select
+          value={pageSize}
+          onChange={(event) => handlePageSizeChange(Number(event.target.value))}
+        >
+          <option value={5}>5</option>
+          <option value={10}>10</option>
+          <option value={20}>20</option>
+        </select>
+      </label>
+
+      <button
+        type="button"
+        disabled={page <= 1}
+        onClick={() => setPage((currentPage) => currentPage - 1)}
+      >
+        Previous
+      </button>
+      <span>
+        {' '}
+        Page {page} of {pageCount}{' '}
+      </span>
+      <button
+        type="button"
+        disabled={page >= pageCount}
+        onClick={() => setPage((currentPage) => currentPage + 1)}
+      >
+        Next
+      </button>
     </div>
   );
 }

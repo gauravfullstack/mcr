@@ -18,6 +18,8 @@ export function useUsers() {
   const [sortOrder, setSortOrder] = useState<SortOrder>(null);
 
   const [filter, setFilter] = useState('All');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(5);
 
   // Fetch users
   useEffect(() => {
@@ -78,6 +80,12 @@ export function useUsers() {
     sortOrder,
   ]);
 
+  const pageCount = Math.max(1, Math.ceil(sortedUsers.length / pageSize));
+  const paginatedUsers = sortedUsers.slice(
+    (page - 1) * pageSize,
+    page * pageSize,
+  );
+
   // Sort
   const handleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -97,11 +105,21 @@ export function useUsers() {
   // Filter
   const handleFilter = (role: string) => {
     setFilter(role);
+    setPage(1);
   };
 
+  const handlePageSizeChange = (nextPageSize: number) => {
+    setPageSize(nextPageSize);
+    setPage((currentPage) =>
+      Math.min(
+        currentPage,
+        Math.max(1, Math.ceil(sortedUsers.length / nextPageSize)),
+      ),
+    );
+  };
 
   return {
-    users: sortedUsers,
+    users: paginatedUsers,
 
     loading,
     error,
@@ -112,8 +130,14 @@ export function useUsers() {
     sortKey,
     sortOrder,
 
+    page,
+    pageSize,
+    pageCount,
+
     handleSort,
     handleFilter,
+    setPage,
+    handlePageSizeChange,
 
   };
 }
