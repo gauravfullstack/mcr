@@ -52,7 +52,14 @@ export default function OtpInputPage() {
             value={digit}
             onChange={(event) => handleChange(index, event)}
             onKeyDown={(event) => handleKeyDown(index, event)}
-            style={{ width: 40, padding: 8, textAlign: 'center' }}
+            style={{
+              width: 40,
+              padding: 8,
+              textAlign: 'center',
+              border: '1px solid #9ca3af',
+              borderRadius: 6,
+              outline: 'none',
+            }}
           />
         ))}
       </div>
