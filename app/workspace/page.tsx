@@ -1,9 +1,8 @@
-import style from './parent.module.css'
 
 export default function Workspace() {
   return (
-    <div className={style.container}>
-      <h1 className={style.title}>Dummy App</h1>
+    <div>
+      <h1>Dummy App</h1>
     </div>
   );
 }
