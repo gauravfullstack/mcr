@@ -165,12 +165,6 @@ const features = [
     href: "/b2.dynamic-phone-fields",
   },
   {
-    name: "Login Form",
-    description:
-      "Validate login fields and disable submit while the request is in progress.",
-    href: "/b2.login",
-  },
-  {
     name: "File Upload",
     description:
       "Preview an image and display upload progress.",
