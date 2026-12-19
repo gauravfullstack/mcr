@@ -5,6 +5,7 @@ import styles from "./Form.module.css";
 import Step01 from "./components/Step01";
 import Step02 from "./components/Step02";
 import Step03 from "./components/Step03";
+import { validateStep01, validateStep02 } from "./validation";
 
 
 export type FormData = {
@@ -57,6 +58,15 @@ export default function Checkoutform() {
   };
 
 
+  const isValidStep = () => {
+    if (step === 1) {
+      const errors = validateStep01(formData);
+      return !errors.name && !errors.email && !errors.phone;
+    } else if (step === 2) {
+      const errors = validateStep02(formData);
+      return !errors.fName && !errors.fEmail && !errors.fPhone;
+    }
+  }
 
   return (
     <div className={styles.container}>
@@ -72,8 +82,8 @@ export default function Checkoutform() {
 
 
       <div className={styles.footer}>
-        <button disabled={step === 1} onClick={() => setStep(prev => prev - 1)}>Back</button>
-        <button disabled={step === 3} onClick={() => setStep(prev => prev + 1)}>Next</button>
+        <button disabled={step === 1 || !isValidStep()} onClick={() => setStep(prev => prev - 1)}>Back</button>
+        <button disabled={step === 3 || !isValidStep()} onClick={() => setStep(prev => prev + 1)}>Next</button>
       </div>
 
     </div>
