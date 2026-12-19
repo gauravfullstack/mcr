@@ -5,7 +5,7 @@
     width: 100%;
     border: 1px solid #ddd;
     border-radius: 8px;
-    background: #fff;
+    background: #fbfce0;
 }
 
 .title {
@@ -24,8 +24,14 @@
 .fields input {
     border: 1px solid #ddd;
     border-radius: 8px;
-    background-color: rgb(222, 240, 240);
+    background-color: rgb(238, 242, 242);
     padding: 5px 8px;
+}
+
+.fields p {
+    color: red;
+    font-size: small;
+    margin-top: -15px;
 }
 
 .footer {
@@ -38,6 +44,6 @@
     border-radius: 8px;
     padding: 5px 8px;
     margin: 20px auto;
-    background-color: antiquewhite;
+    background-color: rgb(215, 242, 250);
     cursor: pointer;
 }
