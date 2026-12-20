@@ -1,91 +1,102 @@
-
 'use client';
 
 import { useEffect, useState } from 'react';
 import styles from './page.module.css';
 
-interface User {
-  id: number;
-  name: string;
-  email: string;
-  username: string;
+type User = {
+  id: number,
+  name: string,
+  username: string,
+  email: string,
+  phone: number
 }
+export default function InfiniteScrollpage() {
 
-const PAGE_SIZE = 5;
-
-export default function InfiniteScrollPage() {
   const [users, setUsers] = useState<User[]>([]);
-  const [page, setPage] = useState(1);
-  const [loading, setLoading] = useState(false);
-  const [hasMore, setHasMore] = useState(true);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<null | string>(null);
+  const [page, setPage] = useState<number>(1);
+  const [hasMore, setHasMore] = useState<boolean>(true);
 
-  // Fetch users
+  const limit = 5;
+
+
   useEffect(() => {
     const fetchUsers = async () => {
-      setLoading(true);
-
       try {
-        const response = await fetch(
-          `https://jsonplaceholder.typicode.com/users?_page=${page}&_limit=${PAGE_SIZE}`
-        );
+        setLoading(true);
+        setError(null);
+        const response = await fetch(`https://jsonplaceholder.typicode.com/users?_page=${page}&_limit=${limit}`);
+
+        if (!response.ok) {
+          throw new Error('Failed to fetch users');
+        }
 
         const data = await response.json();
-
-        setUsers((prev) => [...prev, ...data]);
-
-        if (data.length < PAGE_SIZE) {
-          setHasMore(false);
+        setUsers(prev => [...prev, ...data])
+        if (data.length < limit) {
+          setHasMore(false)
         }
+
       } catch (error) {
-        console.log(error);
+        setError(error instanceof Error ? error.message : 'Failed to fetch users')
       } finally {
-        setLoading(false);
+        setLoading(false)
       }
     };
 
     fetchUsers();
+
   }, [page]);
 
-  // Infinite scroll logic
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      const windowHeight = window.innerHeight;
-      const documentHeight = document.documentElement.scrollHeight;
 
-      if (
-        scrollTop + windowHeight >= documentHeight - 10 &&
-        !loading &&
-        hasMore
-      ) {
-        setPage((prev) => prev + 1);
+  useEffect(() => {
+
+    const handleScroll = () => {
+      const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+      const isNearBottom = scrollTop + clientHeight >= scrollHeight - 10;
+
+
+      console.log('isNearBottom', isNearBottom);
+      console.log('currPage', page)
+
+      if (isNearBottom && !loading && hasMore) {
+        setPage(prev => prev + 1)
       }
-    };
+    }
 
     window.addEventListener('scroll', handleScroll);
 
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, [loading, hasMore]);
+    return () => window.removeEventListener('scroll', handleScroll);
+
+  }, [loading, hasMore])
+
+  console.log('users', users);
 
   return (
-    <main className={styles.container}>
-      <h1 className={styles.heading}>Infinite Scroll</h1>
+    <div className={styles.container}>
+      <h1 className={styles.title}>Infinite Scrolling</h1>
 
-      <div className={styles.cardGrid}>
-        {users.map((user) => (
-          <div className={styles.card} key={user.id}>
-            <h3>{user.name}</h3>
-            <p>{user.username}</p>
-            <p>{user.email}</p>
-          </div>
+      <ul className={styles.userList}>
+        {users.map(user => (
+          <li key={user.id} className={styles.listItem}>
+            <span style={{ fontWeight: 'bold' }}>{user.name}</span>
+            <span>{user.username}</span>
+            <span>{user.email}</span>
+            <span>{user.phone}</span>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      {loading && <p className={styles.loading}>Loading...</p>}
+      {/* Keep existing users visible while fetching */}
+      {loading && <p>Loading more users...</p>}
 
-      {!hasMore && <p className={styles.completed}>All users loaded.</p>}
-    </main>
+      {error && <p>{error}</p>}
+
+      {!hasMore && <p>No more users available.</p>}
+
+    </div>
   );
 }
+
+
