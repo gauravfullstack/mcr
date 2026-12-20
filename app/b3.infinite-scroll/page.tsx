@@ -1,54 +1,91 @@
+
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { fetchUsers } from '../b8.usertable/api/userApi';
-import type { User } from '../b8.usertable/types/user';
+import { useEffect, useState } from 'react';
+import styles from './page.module.css';
+
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  username: string;
+}
 
 const PAGE_SIZE = 5;
 
 export default function InfiniteScrollPage() {
   const [users, setUsers] = useState<User[]>([]);
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const [error, setError] = useState('');
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(false);
+  const [hasMore, setHasMore] = useState(true);
 
+  // Fetch users
   useEffect(() => {
-    fetchUsers()
-      .then(setUsers)
-      .catch(() => setError('Failed to load users.'));
-  }, []);
+    const fetchUsers = async () => {
+      setLoading(true);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setVisibleCount((count) => Math.min(count + PAGE_SIZE, users.length));
+      try {
+        const response = await fetch(
+          `https://jsonplaceholder.typicode.com/users?_page=${page}&_limit=${PAGE_SIZE}`
+        );
+
+        const data = await response.json();
+
+        setUsers((prev) => [...prev, ...data]);
+
+        if (data.length < PAGE_SIZE) {
+          setHasMore(false);
+        }
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false);
       }
-    });
+    };
 
-    const bottom = bottomRef.current;
-    if (bottom) observer.observe(bottom);
+    fetchUsers();
+  }, [page]);
 
-    return () => observer.disconnect();
-  }, [users.length]);
+  // Infinite scroll logic
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight;
 
-  if (error) return <p role="alert">{error}</p>;
-  if (!users.length) return <p>Loading users...</p>;
+      if (
+        scrollTop + windowHeight >= documentHeight - 10 &&
+        !loading &&
+        hasMore
+      ) {
+        setPage((prev) => prev + 1);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [loading, hasMore]);
 
   return (
-    <main>
-      <h1>Infinite Scroll</h1>
-      <ul>
-        {users.slice(0, visibleCount).map((user) => (
-          <li key={user.id}>
-            {user.name} — {user.role}
-          </li>
+    <main className={styles.container}>
+      <h1 className={styles.heading}>Infinite Scroll</h1>
+
+      <div className={styles.cardGrid}>
+        {users.map((user) => (
+          <div className={styles.card} key={user.id}>
+            <h3>{user.name}</h3>
+            <p>{user.username}</p>
+            <p>{user.email}</p>
+          </div>
         ))}
-      </ul>
-      {visibleCount < users.length ? (
-        <div ref={bottomRef}>Loading more users...</div>
-      ) : (
-        <p>All users loaded.</p>
-      )}
+      </div>
+
+      {loading && <p className={styles.loading}>Loading...</p>}
+
+      {!hasMore && <p className={styles.completed}>All users loaded.</p>}
     </main>
   );
 }
