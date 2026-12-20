@@ -1,81 +1,163 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
+import './page.css';
 
-const products = [
-  { id: 1, name: 'Laptop', category: 'Electronics', price: 999 },
-  { id: 2, name: 'Headphones', category: 'Electronics', price: 99 },
-  { id: 3, name: 'Coffee Maker', category: 'Home', price: 79 },
-  { id: 4, name: 'Desk Lamp', category: 'Home', price: 35 },
-  { id: 5, name: 'Running Shoes', category: 'Clothing', price: 120 },
-  { id: 6, name: 'Jacket', category: 'Clothing', price: 85 },
-];
+// Product type
+interface Product {
+  id: number;
+  name: string;
+  category: string;
+  brand: string;
+  price: number;
+  description: string;
+}
 
 export default function ProductListingPage() {
-  const [search, setSearch] = useState('');
-  const [debouncedSearch, setDebouncedSearch] = useState('');
-  const [category, setCategory] = useState('All');
-  const [sortOrder, setSortOrder] = useState('asc');
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string>('');
 
+  const [search, setSearch] = useState<string>('');
+  const [debouncedSearch, setDebouncedSearch] = useState<string>('');
+  const [category, setCategory] = useState<string>('All');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+
+  // Fetch products from public/products.json
   useEffect(() => {
-    const timer = setTimeout(() => setDebouncedSearch(search), 300);
+    const fetchProducts = async () => {
+      try {
+        setLoading(true);
+        setError('');
+
+        const response = await fetch('/products.json');
+
+        if (!response.ok) {
+          throw new Error('Failed to fetch products');
+        }
+
+        const data: Product[] = await response.json();
+
+        setProducts(data);
+      } catch (err: unknown) {
+        if (err instanceof Error) {
+          setError(err.message);
+        } else {
+          setError('Something went wrong');
+        }
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProducts();
+  }, []);
+
+  // Debounce search input
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search);
+    }, 300);
+
     return () => clearTimeout(timer);
   }, [search]);
 
+  // Filter and sort products
   const visibleProducts = products
-    .filter((product) => product.name.toLowerCase().includes(debouncedSearch.toLowerCase()))
-    .filter((product) => category === 'All' || product.category === category)
-    .sort((a, b) =>
-      sortOrder === 'asc' ? a.price - b.price : b.price - a.price,
-    );
+    .filter((product) => {
+      const query = debouncedSearch.toLowerCase();
+
+      return (
+        product.name.toLowerCase().includes(query) ||
+        product.brand.toLowerCase().includes(query) ||
+        product.description.toLowerCase().includes(query)
+      );
+    })
+    .filter((product) => {
+      return category === 'All' || product.category === category;
+    })
+    .sort((a, b) => {
+      return sortOrder === 'asc'
+        ? a.price - b.price
+        : b.price - a.price;
+    });
+
+  // Get unique categories dynamically
+  const categories = [
+    'All',
+    ...new Set(products.map((product) => product.category)),
+  ];
+
+  if (loading) {
+    return <p className="status">Loading products...</p>;
+  }
+
+  if (error) {
+    return <p className="status">Error: {error}</p>;
+  }
 
   return (
     <main>
-      <h1>Products</h1>
+      <h1>Products ({visibleProducts.length})</h1>
 
-      <label>
-        Search
-        <input
-          type="search"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-        />
-      </label>
+      <div className="filters">
+        {/* Search */}
+        <label>
+          Search products
+          <input
+            type="search"
+            placeholder="Search by name, brand or description..."
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+        </label>
 
-      <label>
-        Category
-        <select
-          value={category}
-          onChange={(event) => setCategory(event.target.value)}
-        >
-          <option>All</option>
-          <option>Electronics</option>
-          <option>Home</option>
-          <option>Clothing</option>
-        </select>
-      </label>
+        {/* Category filter */}
+        <label>
+          Category
+          <select
+            value={category}
+            onChange={(event) => setCategory(event.target.value)}
+          >
+            {categories.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        </label>
 
-      <label>
-        Sort by price
-        <select
-          value={sortOrder}
-          onChange={(event) => setSortOrder(event.target.value)}
-        >
-          <option value="asc">Lowest first</option>
-          <option value="desc">Highest first</option>
-        </select>
-      </label>
+        {/* Price sorting */}
+        <label>
+          Sort by price
+          <select
+            value={sortOrder}
+            onChange={(event) =>
+              setSortOrder(event.target.value as 'asc' | 'desc')
+            }
+          >
+            <option value="asc">Lowest first</option>
+            <option value="desc">Highest first</option>
+          </select>
+        </label>
+      </div>
 
-      {visibleProducts.length ? (
-        <ul>
+      {/* Product listing */}
+      {visibleProducts.length > 0 ? (
+        <ul className="product-list">
           {visibleProducts.map((product) => (
             <li key={product.id}>
-              {product.name} — {product.category} — ${product.price}
+              <h3>{product.name}</h3>
+              <p>Brand: {product.brand}</p>
+              <p>Category: {product.category}</p>
+              <p className="price">${product.price}</p>
+              <p>{product.description}</p>
             </li>
           ))}
         </ul>
       ) : (
-        <p>No products found.</p>
+        <p className="status">No products found.</p>
       )}
     </main>
   );

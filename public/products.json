@@ -1,0 +1,243 @@
+
+[
+  {
+    "id": 1,
+    "name": "MacBook Pro 16",
+    "category": "Electronics",
+    "brand": "Apple",
+    "price": 2499,
+    "description": "Powerful laptop for developers and professionals"
+  },
+  {
+    "id": 2,
+    "name": "MacBook Air M3",
+    "category": "Electronics",
+    "brand": "Apple",
+    "price": 1299,
+    "description": "Lightweight laptop for everyday productivity"
+  },
+  {
+    "id": 3,
+    "name": "Dell XPS 15",
+    "category": "Electronics",
+    "brand": "Dell",
+    "price": 1899,
+    "description": "Premium laptop with a high resolution display"
+  },
+  {
+    "id": 4,
+    "name": "HP Pavilion Laptop",
+    "category": "Electronics",
+    "brand": "HP",
+    "price": 799,
+    "description": "Affordable laptop for students and office work"
+  },
+  {
+    "id": 5,
+    "name": "iPhone 16 Pro",
+    "category": "Electronics",
+    "brand": "Apple",
+    "price": 1199,
+    "description": "Premium smartphone with advanced camera"
+  },
+  {
+    "id": 6,
+    "name": "Samsung Galaxy S24",
+    "category": "Electronics",
+    "brand": "Samsung",
+    "price": 999,
+    "description": "Android smartphone with AMOLED display"
+  },
+  {
+    "id": 7,
+    "name": "Sony WH-1000XM5",
+    "category": "Electronics",
+    "brand": "Sony",
+    "price": 349,
+    "description": "Wireless noise cancelling headphones"
+  },
+  {
+    "id": 8,
+    "name": "AirPods Pro 2",
+    "category": "Electronics",
+    "brand": "Apple",
+    "price": 249,
+    "description": "Wireless earbuds with active noise cancellation"
+  },
+  {
+    "id": 9,
+    "name": "Logitech MX Master 3S",
+    "category": "Electronics",
+    "brand": "Logitech",
+    "price": 99,
+    "description": "Wireless ergonomic mouse for productivity"
+  },
+  {
+    "id": 10,
+    "name": "Mechanical Keyboard K2",
+    "category": "Electronics",
+    "brand": "Keychron",
+    "price": 89,
+    "description": "Compact mechanical keyboard for developers"
+  },
+  {
+    "id": 11,
+    "name": "Coffee Maker",
+    "category": "Home",
+    "brand": "Philips",
+    "price": 79,
+    "description": "Automatic coffee machine for home use"
+  },
+  {
+    "id": 12,
+    "name": "Espresso Machine",
+    "category": "Home",
+    "brand": "DeLonghi",
+    "price": 499,
+    "description": "Professional espresso and cappuccino maker"
+  },
+  {
+    "id": 13,
+    "name": "Air Fryer",
+    "category": "Home",
+    "brand": "Philips",
+    "price": 149,
+    "description": "Healthy cooking with less oil"
+  },
+  {
+    "id": 14,
+    "name": "Microwave Oven",
+    "category": "Home",
+    "brand": "Samsung",
+    "price": 199,
+    "description": "Digital microwave oven for quick cooking"
+  },
+  {
+    "id": 15,
+    "name": "Desk Lamp",
+    "category": "Home",
+    "brand": "IKEA",
+    "price": 35,
+    "description": "LED study lamp with adjustable brightness"
+  },
+  {
+    "id": 16,
+    "name": "Office Chair",
+    "category": "Home",
+    "brand": "Herman Miller",
+    "price": 899,
+    "description": "Ergonomic office chair for long working hours"
+  },
+  {
+    "id": 17,
+    "name": "Standing Desk",
+    "category": "Home",
+    "brand": "Flexispot",
+    "price": 399,
+    "description": "Height adjustable desk for home office"
+  },
+  {
+    "id": 18,
+    "name": "Air Purifier",
+    "category": "Home",
+    "brand": "Dyson",
+    "price": 599,
+    "description": "Smart air purifier for cleaner indoor air"
+  },
+  {
+    "id": 19,
+    "name": "Running Shoes",
+    "category": "Clothing",
+    "brand": "Nike",
+    "price": 120,
+    "description": "Lightweight running shoes for daily workouts"
+  },
+  {
+    "id": 20,
+    "name": "Air Jordan 1",
+    "category": "Clothing",
+    "brand": "Nike",
+    "price": 180,
+    "description": "Classic basketball sneakers and streetwear shoes"
+  },
+  {
+    "id": 21,
+    "name": "Ultraboost 24",
+    "category": "Clothing",
+    "brand": "Adidas",
+    "price": 160,
+    "description": "Comfortable running shoes with responsive cushioning"
+  },
+  {
+    "id": 22,
+    "name": "Denim Jacket",
+    "category": "Clothing",
+    "brand": "Levis",
+    "price": 85,
+    "description": "Classic blue denim jacket for casual wear"
+  },
+  {
+    "id": 23,
+    "name": "Winter Jacket",
+    "category": "Clothing",
+    "brand": "North Face",
+    "price": 250,
+    "description": "Warm waterproof jacket for winter weather"
+  },
+  {
+    "id": 24,
+    "name": "Cotton T-Shirt",
+    "category": "Clothing",
+    "brand": "Uniqlo",
+    "price": 25,
+    "description": "Basic comfortable cotton t-shirt"
+  },
+  {
+    "id": 25,
+    "name": "Slim Fit Jeans",
+    "category": "Clothing",
+    "brand": "Levis",
+    "price": 65,
+    "description": "Modern slim fit denim jeans"
+  },
+  {
+    "id": 26,
+    "name": "Smart Watch Series 9",
+    "category": "Accessories",
+    "brand": "Apple",
+    "price": 399,
+    "description": "Smartwatch with fitness and health tracking"
+  },
+  {
+    "id": 27,
+    "name": "Galaxy Watch 6",
+    "category": "Accessories",
+    "brand": "Samsung",
+    "price": 299,
+    "description": "Smartwatch with sleep and fitness tracking"
+  },
+  {
+    "id": 28,
+    "name": "Travel Backpack",
+    "category": "Accessories",
+    "brand": "American Tourister",
+    "price": 59,
+    "description": "Spacious backpack for travel and daily use"
+  },
+  {
+    "id": 29,
+    "name": "Leather Wallet",
+    "category": "Accessories",
+    "brand": "Tommy Hilfiger",
+    "price": 45,
+    "description": "Premium leather wallet with multiple card slots"
+  },
+  {
+    "id": 30,
+    "name": "Sunglasses",
+    "category": "Accessories",
+    "brand": "Ray-Ban",
+    "price": 150,
+    "description": "Classic polarized sunglasses"
+  }
+]
