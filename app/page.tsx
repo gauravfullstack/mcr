@@ -9,12 +9,6 @@ const features = [
     href: "/b1.tabs",
   },
   {
-    name: "Autocomplete",
-    description:
-      "Create an accessible autocomplete component with different configurations.",
-    href: "/b3.autocomplete",
-  },
-  {
     name: "User Table",
     description:
       "Search, sort, and paginate users loaded from an API.",
