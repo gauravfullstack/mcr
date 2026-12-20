@@ -21,12 +21,6 @@ const features = [
     href: "/b8.usertable",
   },
   {
-    name: "User List",
-    description:
-      "Fetch users and display loading, error, empty, and success states.",
-    href: "/b3.user-list",
-  },
-  {
     name: "Product Listing",
     description:
       "Search products, filter by category, and sort by price.",
