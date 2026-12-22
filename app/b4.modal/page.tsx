@@ -1,83 +1,54 @@
 'use client';
 
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styles from './Modal.module.css';
 
 export default function ModalPage() {
   const [isOpen, setIsOpen] = useState(false);
-  const dialogRef = useRef<HTMLDivElement>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
 
-    closeButtonRef.current?.focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (
+        modalRef.current &&
+        !modalRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleOutsideClick);
 
     return () => {
-      triggerRef.current?.focus();
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleOutsideClick);
     };
   }, [isOpen]);
-
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'Escape') {
-      setIsOpen(false);
-      return;
-    }
-
-    if (event.key !== 'Tab') return;
-
-    const focusableElements = dialogRef.current?.querySelectorAll<HTMLElement>(
-      'button:not(:disabled), [href], input:not(:disabled), [tabindex]:not([tabindex="-1"])',
-    );
-    if (!focusableElements?.length) {
-      event.preventDefault();
-      dialogRef.current?.focus();
-      return;
-    }
-
-    const firstElement = focusableElements[0];
-    const lastElement = focusableElements[focusableElements.length - 1];
-
-    if (event.shiftKey && document.activeElement === firstElement) {
-      event.preventDefault();
-      lastElement.focus();
-    } else if (!event.shiftKey && document.activeElement === lastElement) {
-      event.preventDefault();
-      firstElement.focus();
-    }
-  };
 
   return (
     <main className={styles.container}>
       <h1>Modal</h1>
-      <button ref={triggerRef} type="button" onClick={() => setIsOpen(true)}>
-        Open modal
+
+      <button onClick={() => setIsOpen(true)}>
+        Open Modal
       </button>
 
       {isOpen && (
-        <div
-          className={styles.overlay}
-          onClick={(event) => {
-            if (event.target === event.currentTarget) setIsOpen(false);
-          }}
-        >
-          <div
-            ref={dialogRef}
-            className={styles.dialog}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="modal-title"
-            tabIndex={-1}
-            onKeyDown={handleKeyDown}
-          >
-            <h2 id="modal-title">Example modal</h2>
+        <div className={styles.overlay}>
+          <div ref={modalRef} className={styles.dialog}>
+            <h2>Example Modal</h2>
             <p>This modal closes with Escape or an outside click.</p>
-            <button
-              ref={closeButtonRef}
-              type="button"
-              onClick={() => setIsOpen(false)}
-            >
+
+            <button onClick={() => setIsOpen(false)}>
               Close
             </button>
           </div>
