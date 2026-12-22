@@ -18,45 +18,43 @@ const menuItems = [
   },
 ];
 
-export default function SidebarMenuPage() {
-  const [expandedItems, setExpandedItems] = useState<string[]>([]);
 
-  const toggleItem = (label: string) => {
-    setExpandedItems((expanded) =>
-      expanded.includes(label)
-        ? expanded.filter((item) => item !== label)
-        : [...expanded, label],
-    );
-  };
+export default function SidebarMenuPage() {
+
+  const [activeTab, setActiveTab] = useState<string[]>(['']);
+
+  const handleClick = (label: string) => {
+    if (activeTab.includes(label)) {
+      setActiveTab(prev => prev.filter(item => item !== label))
+    } else {
+      setActiveTab(prev => [...prev, label])
+    }
+  }
 
   return (
     <main className={styles.sidebar}>
       <h1>Menu</h1>
-      <nav aria-label="Sidebar menu">
-        {menuItems.map((item) => {
-          const isExpanded = expandedItems.includes(item.label);
 
-          return (
-            <section className={styles.section} key={item.label}>
-              <button
-                className={styles.parent}
-                type="button"
-                aria-expanded={isExpanded}
-                onClick={() => toggleItem(item.label)}
-              >
-                {item.label}
-                <span>{isExpanded ? '−' : '+'}</span>
-              </button>
-              {isExpanded && (
-                <ul className={styles.children}>
-                  {item.children.map((child) => (
-                    <li key={child}>{child}</li>
-                  ))}
-                </ul>
-              )}
-            </section>
-          );
-        })}
+      <nav aria-label="Sidebar menu">
+        {menuItems.map((item) => (
+          <section className={styles.section} key={item.label}>
+            <button
+              className={styles.parent}
+              type="button"
+              onClick={() => handleClick(item.label)}
+            >
+              {item.label}
+              <span>{activeTab.includes(item.label) ? '-' : '+'}</span>
+            </button>
+            {activeTab.includes(item.label) && (
+              <ul className={styles.children}>
+                {item.children.map((child) => (
+                  <li key={child}>{child}</li>
+                ))}
+              </ul> 
+            )}
+          </section>
+        ))}
       </nav>
     </main>
   );
